@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waseem Ali LMS Project II</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="page-shell">
+    <header class="hero">
+        <div>
+            <p class="eyebrow">Project II Submission</p>
+            <h1>Dynamic Knowledge Base & Learning Management System</h1>
+            <p class="hero-copy">
+                Beginner-friendly Java LMS for <strong>Waseem Ali</strong> (<strong>CC204469</strong>) with login,
+                courses, interactive quizzes, progress tracking, admin reporting, Git-ready files, and responsive design.
+            </p>
+        </div>
+        <div class="hero-badge">
+            <span>Java</span>
+            <span>H2 Relational DB</span>
+            <span>HTML/CSS/JS</span>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel login-panel" id="loginPanel">
+            <h2>Login</h2>
+            <p class="muted">Use the student account below for a fast demo.</p>
+
+            <div class="credential-box">
+                <p><strong>Student:</strong> waseem / waseem123</p>
+                <p><strong>Admin:</strong> admin / admin123</p>
+            </div>
+
+            <form id="loginForm" class="stack">
+                <label>
+                    <span>Username</span>
+                    <input id="username" name="username" required value="waseem">
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input id="password" name="password" type="password" required value="waseem123">
+                </label>
+                <button type="submit" class="primary-btn">Sign In</button>
+            </form>
+            <p id="loginMessage" class="message"></p>
+        </section>
+
+        <section class="panel app-panel hidden" id="appPanel">
+            <div class="panel-header">
+                <div>
+                    <h2 id="welcomeText">Welcome</h2>
+                    <p class="muted" id="roleText"></p>
+                </div>
+                <button id="logoutBtn" class="ghost-btn">Logout</button>
+            </div>
+
+            <div class="summary-grid" id="summaryGrid">
+                <article class="summary-card">
+                    <span class="summary-label">Lessons Completed</span>
+                    <strong id="completedLessons">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Total Lessons</span>
+                    <strong id="totalLessons">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Average Score</span>
+                    <strong id="averageScore">0%</strong>
+                </article>
+            </div>
+
+            <section class="courses-section">
+                <div class="section-header">
+                    <h3>Your Courses</h3>
+                    <p class="muted">Click any course to load lessons and quizzes instantly.</p>
+                </div>
+                <div id="courseList" class="course-grid"></div>
+            </section>
+
+            <section class="lessons-section panel-light">
+                <div class="section-header">
+                    <h3 id="lessonsTitle">Lessons</h3>
+                    <p class="muted">The quiz score saves directly to the relational database.</p>
+                </div>
+                <div id="lessonList" class="lesson-list">
+                    <p class="empty-state">Choose a course to view lessons.</p>
+                </div>
+            </section>
+
+            <section class="panel-light">
+                <div class="section-header">
+                    <h3>Recent Quiz Results</h3>
+                    <p class="muted">Immediate feedback appears after every quiz submission.</p>
+                </div>
+                <div id="recentScores" class="recent-scores"></div>
+            </section>
+        </section>
+
+        <section class="panel hidden" id="adminPanel">
+            <h2>Admin Dashboard</h2>
+            <div class="summary-grid admin-grid">
+                <article class="summary-card">
+                    <span class="summary-label">Students</span>
+                    <strong id="adminStudents">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Courses</span>
+                    <strong id="adminCourses">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Lessons</span>
+                    <strong id="adminLessons">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Submissions</span>
+                    <strong id="adminSubmissions">0</strong>
+                </article>
+            </div>
+            <div id="adminStudentsTable" class="table-wrap"></div>
+        </section>
+    </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
